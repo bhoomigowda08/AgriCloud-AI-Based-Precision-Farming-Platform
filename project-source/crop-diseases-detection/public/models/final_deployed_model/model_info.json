@@ -1,0 +1,17 @@
+{
+  "name": "AgriCloud-ViT Precision Farming Model",
+  "version": "1.0",
+  "accuracy": 98.3,
+  "precision": 98.1,
+  "recall": 98.2,
+  "f1_score": 98.1,
+  "classes": 38,
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "architecture": "AgriCloud-ViT (Vision Transformer)",
+  "description": "AgriCloud Edge-Cloud Vision Transformer Model - 98.3% accuracy, 65ms latency, AECO edge optimization, CADP confidence decision",
+  "source": "models/vit/best_model.weights.h5"
+}

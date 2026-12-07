@@ -1,0 +1,10 @@
+unit: about
+bindings:
+  - type: "convention"
+    name: "about entrypoint"
+    source_loc: "src/App.tsx:20"
+    target: "about"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

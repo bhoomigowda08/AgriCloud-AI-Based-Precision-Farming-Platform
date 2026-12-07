@@ -1,0 +1,15 @@
+**/node_modules/
+**/__pycache__/
+**/.env
+**/.env.*
+!**/.env.example
+*.py[cod]
+*.h5
+*.hdf5
+*.ckpt
+*.pb
+*.log
+.DS_Store
+Thumbs.db
+dist/
+build/

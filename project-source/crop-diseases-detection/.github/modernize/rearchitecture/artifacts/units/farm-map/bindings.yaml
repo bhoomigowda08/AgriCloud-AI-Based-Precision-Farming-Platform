@@ -1,0 +1,10 @@
+unit: farm-map
+bindings:
+  - type: "convention"
+    name: "farm-map entrypoint"
+    source_loc: "src/App.tsx:20"
+    target: "farm-map"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

@@ -1,0 +1,10 @@
+unit: fields
+bindings:
+  - type: "convention"
+    name: "fields entrypoint"
+    source_loc: "src/App.tsx:20"
+    target: "fields"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

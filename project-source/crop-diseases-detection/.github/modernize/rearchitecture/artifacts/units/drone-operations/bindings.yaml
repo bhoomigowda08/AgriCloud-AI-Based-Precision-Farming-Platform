@@ -1,0 +1,10 @@
+unit: drone-operations
+bindings:
+  - type: "convention"
+    name: "drone-operations entrypoint"
+    source_loc: "src/App.tsx:20"
+    target: "drone-operations"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

@@ -1,0 +1,46 @@
+modules:
+  - name: language-context
+    kind: config
+    source_loc: src/context/LanguageContext.tsx:1
+    used_by_units: [splash, home, dashboard-scan, fields, farm-map, drone-operations, ai-assistant, result, about]
+    fields: [{name: t, type: "(TranslationKey) => string"}, {name: language, type: Language}, {name: setLanguage, type: "(Language) => void"}]
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Shared localization context; preserve fallback behavior."
+  - name: crop-history-store
+    kind: store
+    source_loc: src/services/cropHistoryService.ts:119
+    used_by_units: [dashboard-scan, fields, farm-map, result]
+    fields: [{name: getAllScans, type: "() => CropScanRecord[]"}, {name: getAllFarms, type: "() => FarmRecord[]"}, {name: getAllFields, type: "() => FieldRecord[]"}, {name: saveField, type: "(FieldRecord) => void"}, {name: saveInspectionRecord, type: "(InspectionInput) => CropScanRecord"}]
+    god_class: true
+    split_candidate: true
+    migration_strategy: wrap
+    notes: "Shared persistence facade owns history, farms, fields, and sector updates; avoid duplicate stores."
+  - name: api-client
+    kind: utility
+    source_loc: src/services/realModelService.ts:1
+    used_by_units: [home, dashboard-scan, ai-assistant]
+    fields: [{name: health, type: "() => Promise<ModelHealth>"}, {name: predict, type: "(File) => Promise<RealModelPrediction>"}, {name: chat, type: "(ChatRequest) => Promise<ChatResponse>"}]
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Keep API paths and explicit MODEL_NOT_READY handling."
+  - name: drone-store
+    kind: store
+    source_loc: src/services/droneMissionService.ts:65
+    used_by_units: [drone-operations]
+    fields: [{name: saveMission, type: "(DroneMission) => void"}, {name: getMissionHistory, type: "() => DroneMission[]"}]
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Single localStorage mission history."
+  - name: vit-model-runtime
+    kind: utility
+    source_loc: vit_pipeline.py:275
+    used_by_units: [inference-api]
+    fields: [{name: try_load, type: "() -> None"}, {name: status, type: "() -> dict"}, {name: predict, type: "(PIL.Image) -> dict"}, {name: explain, type: "(PIL.Image) -> dict"}]
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Existing runtime is the authority for readiness and class mapping."

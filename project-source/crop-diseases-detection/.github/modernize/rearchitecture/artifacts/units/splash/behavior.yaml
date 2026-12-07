@@ -1,0 +1,24 @@
+unit: splash
+side_effects:
+  - source_loc: "src/App.tsx:20"
+    effect: "Preserves the externally reachable splash flow and its existing user-visible state."
+    must_preserve: true
+branches:
+  - source_loc: "src/App.tsx:20"
+    condition: "validation, unavailable dependency, or route-specific state"
+    behavior: "Show the existing explicit state and do not fabricate a successful result."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/App.tsx:20"
+    trigger: "invalid input, unavailable service, or unsupported route"
+    outcome: "Keep the existing user-visible error/fallback behavior and preserve stored data."
+    contract: "No destructive fallback; API errors retain their status/code where applicable."
+    must_preserve: true
+concurrency:
+  model: "event-loop"
+  tx_boundary:
+    source_loc: "src/App.tsx:20"
+    scope: "one route render, API request, or browser storage transaction"
+    isolation: "browser origin or request-local"
+    must_preserve: true
+

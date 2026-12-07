@@ -1,0 +1,10 @@
+unit: inference-api
+bindings:
+  - type: "route-declaration"
+    name: "inference-api entrypoint"
+    source_loc: "api_server.py:91"
+    target: "inference-api"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

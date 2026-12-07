@@ -1,0 +1,18 @@
+user_intent:
+  raw_request: "Continue the existing AgriCloud application: preserve working features/data, repair navigation and real model readiness, and improve the farmer-facing UI."
+  inferred_acceptance: ["branding is AgriCloud", "farmer navigation has no empty items", "existing persistence remains readable", "model status is truthful", "frontend builds and tests pass"]
+  cleanup_required: false
+strategy: phased
+runtime_reachable: [src/main.tsx, src/App.tsx, src/components/Navbar.tsx, src/pages, src/services, api_server.py, vit_pipeline.py]
+must_rewrite:
+  - {path: src/components/Navbar.tsx, reason: "farmer-facing navigation and empty-label prevention"}
+  - {path: src/translations.ts, reason: "navigation labels and supported languages"}
+  - {path: src/App.tsx, reason: "visible route surface excludes admin-only navigation while preserving compatibility routes"}
+  - {path: src/pages/Dashboard.tsx, reason: "scan workflow and truthful model readiness"}
+  - {path: src/pages/Home.tsx, reason: "branding and model-state messaging"}
+  - {path: index.html, reason: "document branding"}
+copy_as_is: [src/services/cropHistoryService.ts, src/services/noSqlStorageService.ts, src/services/droneMissionService.ts, api_server.py, vit_pipeline.py]
+legacy_allowed_to_remain: [src/pages/Experts.tsx, src/pages/DatabaseView.tsx]
+defer_cleanup: ["Remove unused admin pages only after confirming no deep links or operational workflows depend on them.", "Migrate browser persistence to a server database only after a non-destructive synchronization design is approved."]
+full_rewrite_reason: null
+implementation_rule: "Use must_rewrite plus the preserved contracts below; source anchors are evidence, not an instruction to refactor every file."

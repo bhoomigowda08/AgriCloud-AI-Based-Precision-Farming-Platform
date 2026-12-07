@@ -1,0 +1,33 @@
+contracts:
+  - name: model-health
+    unit: inference-api
+    type: rest
+    stability: frozen
+    source_loc: api_server.py:91
+    contract: {method: GET, path: /api/health, request: "none", response: "success,status,model,modelReady,reason,architecture,version,classes,device,metrics", error: "200 health response", auth: "none"}
+    target_contract: {method: "GET /api/health", notes: "Preserve modelReady false and reason when checkpoint is absent."}
+    semantic_divergence: []
+  - name: crop-prediction
+    unit: inference-api
+    type: rest
+    stability: frozen
+    source_loc: api_server.py:111
+    contract: {method: POST, path: /api/predict, request: "multipart image", response: "success,prediction with disease/crop/confidence/model/topPredictions", error: "400/415/413 validation; 503 MODEL_NOT_READY; 422 LOW_CONFIDENCE", auth: "none"}
+    target_contract: {method: "POST /api/predict multipart image", notes: "Never synthesize a diagnosis; preserve readiness and low-confidence codes."}
+    semantic_divergence: [{field: confidence, issue: "JSON confidence is a float in [0,1], while UI renders percentages", source_loc: api_server.py:134}]
+  - name: ai-chat
+    unit: chat-api
+    type: rest
+    stability: must_preserve
+    source_loc: api_server.py:201
+    contract: {method: POST, path: /api/chat, request: "JSON prompt/context", response: "JSON assistant reply", error: "400 for invalid request; 502/503 for provider failure", auth: "GEMINI_API_KEY server configuration"}
+    target_contract: {method: "POST /api/chat", notes: "Keep provider failures explicit and do not fabricate provider responses."}
+    semantic_divergence: []
+  - name: browser-persistence
+    unit: persistence
+    type: sdk
+    stability: frozen
+    source_loc: src/services/cropHistoryService.ts:119
+    contract: {method: "local browser APIs", path: "agricloud_scan_history/agricloud_gps_farms_v1/agricloud_fields/agricloud_drone_missions_v1 and CropDiseaseNoSQLDB", request: "typed records", response: "records survive refresh", error: "storage-unavailable fallback is non-destructive", auth: "browser origin"}
+    target_contract: {method: "preserve existing keys and IndexedDB object store", notes: "Do not clear or rename persisted data during branding/UI work."}
+    semantic_divergence: []

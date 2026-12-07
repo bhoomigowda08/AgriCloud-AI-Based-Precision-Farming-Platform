@@ -1,0 +1,10 @@
+unit: chat-api
+bindings:
+  - type: "route-declaration"
+    name: "chat-api entrypoint"
+    source_loc: "api_server.py:201"
+    target: "chat-api"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

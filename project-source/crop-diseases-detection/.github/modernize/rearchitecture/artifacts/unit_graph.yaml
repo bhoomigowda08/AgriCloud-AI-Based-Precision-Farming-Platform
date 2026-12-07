@@ -1,0 +1,97 @@
+units:
+  - name: splash
+    trigger: page
+    trigger_detail: "GET /"
+    source_anchors: [{path: src/pages/Splash.tsx, line: 1}, {path: src/App.tsx, line: 23}]
+    exported_signature: [{method: "ReactElement Splash()", source_loc: src/pages/Splash.tsx:20, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: home, via: "navigation to /home"}]
+    shared_refs: [{module: language-context, used_fields: [t]}]
+  - name: home
+    trigger: page
+    trigger_detail: "GET /home"
+    source_anchors: [{path: src/pages/Home.tsx, line: 1}, {path: src/App.tsx, line: 24}]
+    exported_signature: [{method: "ReactElement Home()", source_loc: src/pages/Home.tsx:30, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: dashboard-scan, via: "navigation to /dashboard"}]
+    shared_refs: [{module: language-context, used_fields: [t]}, {module: api-client, used_fields: [health]}]
+  - name: dashboard-scan
+    trigger: page
+    trigger_detail: "GET /dashboard; upload and scan crop image"
+    source_anchors: [{path: src/pages/Dashboard.tsx, line: 1}, {path: src/services/diseaseApi.ts, line: 190}]
+    exported_signature: [{method: "ReactElement Dashboard()", source_loc: src/pages/Dashboard.tsx:1163, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: result, via: "navigation after scan"}, {unit: fields, via: "farm/field/sector selection"}]
+    shared_refs: [{module: crop-history-store, used_fields: [getAllScans, getAllFarms, getAllFields, saveInspectionRecord]}, {module: api-client, used_fields: [health, predict]}, {module: language-context, used_fields: [t]}]
+  - name: fields
+    trigger: page
+    trigger_detail: "GET /fields and /my-fields"
+    source_anchors: [{path: src/pages/MyFields.tsx, line: 1}, {path: src/services/cropHistoryService.ts, line: 550}]
+    exported_signature: [{method: "ReactElement MyFields()", source_loc: src/pages/MyFields.tsx:686, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: dashboard-scan, via: "inspection records"}, {unit: farm-map, via: "map links"}]
+    shared_refs: [{module: crop-history-store, used_fields: [getAllFarms, getAllFields, saveField, saveInspectionRecord]}, {module: language-context, used_fields: [t]}]
+  - name: farm-map
+    trigger: page
+    trigger_detail: "GET /farm-mapping"
+    source_anchors: [{path: src/pages/FarmMappingPage.tsx, line: 1}, {path: src/components/FarmLeafletMap.tsx, line: 100}]
+    exported_signature: [{method: "ReactElement FarmMappingPage()", source_loc: src/pages/FarmMappingPage.tsx:520, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: fields, via: "farm and sector data"}]
+    shared_refs: [{module: crop-history-store, used_fields: [getAllFarms, getAllFields]}, {module: language-context, used_fields: [t]}]
+  - name: drone-operations
+    trigger: page
+    trigger_detail: "GET /drone-operations"
+    source_anchors: [{path: src/pages/DroneOperationsPage.tsx, line: 1}, {path: src/services/droneMissionService.ts, line: 1}]
+    exported_signature: [{method: "ReactElement DroneOperationsPage()", source_loc: src/pages/DroneOperationsPage.tsx:591, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: fields, via: "selected field boundary"}]
+    shared_refs: [{module: drone-store, used_fields: [saveMission, getMissionHistory]}, {module: language-context, used_fields: [t]}]
+  - name: ai-assistant
+    trigger: page
+    trigger_detail: "GET /ai-chat and POST /api/chat"
+    source_anchors: [{path: src/pages/AIChat.tsx, line: 1}, {path: src/services/geminiService.ts, line: 54}]
+    exported_signature: [{method: "ReactElement AIChat()", source_loc: src/pages/AIChat.tsx:193, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: [{module: api-client, used_fields: [chat]}, {module: language-context, used_fields: [t]}]
+  - name: result
+    trigger: page
+    trigger_detail: "GET /result; save accepted inspection"
+    source_anchors: [{path: src/pages/Result.tsx, line: 1}, {path: src/services/cropHistoryService.ts, line: 650}]
+    exported_signature: [{method: "ReactElement Result()", source_loc: src/pages/Result.tsx:1084, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: [{unit: fields, via: "save inspection"}]
+    shared_refs: [{module: crop-history-store, used_fields: [saveInspectionRecord, getAllFarms, getAllFields]}, {module: language-context, used_fields: [t]}]
+  - name: about
+    trigger: page
+    trigger_detail: "GET /about"
+    source_anchors: [{path: src/pages/About.tsx, line: 1}, {path: src/App.tsx, line: 48}]
+    exported_signature: [{method: "ReactElement About()", source_loc: src/pages/About.tsx:133, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: [{module: language-context, used_fields: [t]}]
+  - name: inference-api
+    trigger: api
+    trigger_detail: "GET /api/health, GET /api/classes, POST /api/predict, POST /api/explain, POST /api/severity"
+    source_anchors: [{path: api_server.py, line: 91}, {path: vit_pipeline.py, line: 275}]
+    exported_signature: [{method: "Flask JSON API inference endpoints", source_loc: api_server.py:91, stability: frozen}]
+    dynamic_entrypoints: [{target: vit_pipeline, mechanism: convention, source_loc: api_server.py:18}]
+    depends_on: []
+    shared_refs: [{module: vit-model-runtime, used_fields: [try_load, status, predict, explain]}]
+  - name: chat-api
+    trigger: api
+    trigger_detail: "POST /api/chat"
+    source_anchors: [{path: api_server.py, line: 201}]
+    exported_signature: [{method: "POST /api/chat -> JSON response", source_loc: api_server.py:201, stability: must_preserve}]
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: []
+  - name: persistence
+    trigger: api
+    trigger_detail: "browser storage services used by pages"
+    source_anchors: [{path: src/services/cropHistoryService.ts, line: 1}, {path: src/services/noSqlStorageService.ts, line: 1}, {path: src/services/droneMissionService.ts, line: 1}]
+    exported_signature: [{method: "localStorage and IndexedDB persistence contracts", source_loc: src/services/cropHistoryService.ts:119, stability: frozen}]
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs: []

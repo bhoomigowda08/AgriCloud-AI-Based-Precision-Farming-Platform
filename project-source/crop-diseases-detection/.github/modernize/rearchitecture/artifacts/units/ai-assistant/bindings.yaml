@@ -1,0 +1,10 @@
+unit: ai-assistant
+bindings:
+  - type: "convention"
+    name: "ai-assistant entrypoint"
+    source_loc: "src/App.tsx:20"
+    target: "ai-assistant"
+    must_appear_in_target: true
+    notes: "Preserve the current route/service entrypoint."
+runtime_config: []
+

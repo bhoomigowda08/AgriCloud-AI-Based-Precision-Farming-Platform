@@ -1,0 +1,41 @@
+flows:
+  - name: persisted-inspection-history
+    medium: database
+    key: agricloud_scan_history
+    writer: {unit: result, source_loc: src/pages/Result.tsx:1050}
+    reader: {unit: dashboard-scan, source_loc: src/pages/Dashboard.tsx:120}
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Save an accepted inspection, refresh, and verify it appears on Dashboard."
+    notes: "Historical scans append; previous scans must not be overwritten."
+  - name: farm-field-sector-selection
+    medium: database
+    key: agricloud_gps_farms_v1/agricloud_fields
+    writer: {unit: fields, source_loc: src/services/cropHistoryService.ts:596}
+    reader: {unit: dashboard-scan, source_loc: src/pages/Dashboard.tsx:340}
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Create a farm/field, refresh, and use it in the scan save flow."
+    notes: "Existing IDs are the join contract for inspection records."
+  - name: mission-history
+    medium: database
+    key: agricloud_drone_missions_v1
+    writer: {unit: drone-operations, source_loc: src/services/droneMissionService.ts:377}
+    reader: {unit: drone-operations, source_loc: src/services/droneMissionService.ts:363}
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Complete or reset a mission, refresh, and verify mission history remains."
+    notes: "Simulation state is client-side; no hardware claim."
+  - name: model-readiness
+    medium: static
+    key: models/vit/model_meta.json
+    writer: {unit: inference-api, source_loc: vit_pipeline.py:286}
+    reader: {unit: dashboard-scan, source_loc: src/services/realModelService.ts:40}
+    pairing: unmatched-writer
+    must_preserve: true
+    must_confirm: runtime
+    verification_hint: "Call /api/health and verify MODEL_NOT_READY when trained weights/metadata are absent."
+    notes: "A trained checkpoint is an external artifact not present in this checkout."

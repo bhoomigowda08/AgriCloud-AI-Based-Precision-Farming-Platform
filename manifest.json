@@ -1,0 +1,10 @@
+{
+  "name": "AgriCloud",
+  "short_name": "AgriCloud",
+  "description": "Crop disease scan, mandi prices and farm advisor.",
+  "start_url": "./#/home",
+  "display": "standalone",
+  "background_color": "#EEF3DC",
+  "theme_color": "#1F5135",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
